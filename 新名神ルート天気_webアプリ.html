@@ -164,6 +164,7 @@
         .weather-detail-item {
             display: flex;
             justify-content: space-between;
+            white-space: nowrap;
         }
 
         .weather-detail-item span:last-child {
@@ -313,14 +314,17 @@
             { id: 1, name: "名古屋（出発）", lat: 35.181, lon: 136.906 },
             { id: 2, name: "四日市JCT付近", lat: 34.965, lon: 136.625, roadAfter: "新名神高速道路" },
             { id: 3, name: "亀山JCT付近", lat: 34.856, lon: 136.455, roadAfter: "新名神高速道路" },
-            { id: 4, name: "甲賀土山IC付近", lat: 34.953, lon: 136.283, roadAfter: "新名神高速道路" },
-            { id: 5, name: "草津・大津付近", lat: 34.998, lon: 135.962, roadAfter: "新名神高速道路" },
-            { id: 6, name: "城陽JCT付近", lat: 34.844, lon: 135.791, roadAfter: "新名神高速道路" },
-            { id: 7, name: "高槻JCT付近", lat: 34.868, lon: 135.617, roadAfter: "新名神高速道路" },
-            { id: 8, name: "川西IC付近", lat: 34.883, lon: 135.418, roadAfter: "新名神高速道路" },
-            { id: 9, name: "神戸JCT付近", lat: 34.883, lon: 135.228, roadAfter: "山陽自動車道" },
-            { id: 10, name: "加古川付近", lat: 34.757, lon: 134.841, roadAfter: "山陽自動車道" },
-            { id: 11, name: "姫路（到着）", lat: 34.815, lon: 134.685 }
+            { id: 4, name: "⛰️ 鈴鹿山脈越え（山間部・標高約470m）", lat: 34.900, lon: 136.365, roadAfter: "新名神高速道路" },
+            { id: 5, name: "甲賀土山IC付近", lat: 34.953, lon: 136.283, roadAfter: "新名神高速道路" },
+            { id: 6, name: "⛰️ 信楽高原（山間部・標高約440m）", lat: 34.900, lon: 136.100, roadAfter: "新名神高速道路" },
+            { id: 7, name: "草津・大津付近", lat: 34.998, lon: 135.962, roadAfter: "新名神高速道路" },
+            { id: 8, name: "城陽JCT付近", lat: 34.844, lon: 135.791, roadAfter: "新名神高速道路" },
+            { id: 9, name: "高槻JCT付近", lat: 34.868, lon: 135.617, roadAfter: "新名神高速道路" },
+            { id: 10, name: "川西IC付近", lat: 34.883, lon: 135.418, roadAfter: "新名神高速道路" },
+            { id: 11, name: "神戸JCT付近", lat: 34.883, lon: 135.228, roadAfter: "山陽自動車道" },
+            { id: 12, name: "三木・吉川付近（盆地・標高約150m）", lat: 34.870, lon: 135.120, roadAfter: "山陽自動車道" },
+            { id: 13, name: "加古川付近", lat: 34.757, lon: 134.841, roadAfter: "山陽自動車道" },
+            { id: 14, name: "姫路（到着）", lat: 34.815, lon: 134.685 }
         ];
 
         // WMO Weather interpretation codes
@@ -433,7 +437,7 @@
             // 各地点の天気を並行して取得
             routePoints.forEach(async (point) => {
                 const card = document.getElementById(`card-${point.id}`);
-                const url = `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=${selectedDate}&end_date=${selectedDate}`;
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=${selectedDate}&end_date=${selectedDate}`;
 
                 try {
                     const response = await fetch(url);
@@ -450,6 +454,7 @@
                     const precipSum = data.daily.precipitation_sum[0];
                     const precipProb = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : 0;
                     const windSpeed = data.daily.wind_speed_10m_max[0];
+                    const snowfall = data.daily.snowfall_sum ? data.daily.snowfall_sum[0] : 0;
 
                     const weather = getWeatherInfo(code);
 
@@ -466,10 +471,12 @@
                             </div>
                         </div>
                         <div class="weather-details">
-                            <div class="weather-detail-item"><span>最高 / 最低</span><span>${tMax !== undefined ? tMax : '--'}℃ / ${tMin !== undefined ? tMin : '--'}℃</span></div>
+                            <div class="weather-detail-item"><span>最高気温</span><span>${tMax !== undefined ? tMax : '--'}℃</span></div>
+                            <div class="weather-detail-item"><span>最低気温</span><span>${tMin !== undefined ? tMin : '--'}℃</span></div>
                             <div class="weather-detail-item"><span>降水確率</span><span>${precipProb !== null && precipProb !== undefined ? precipProb : '--'}%</span></div>
                             <div class="weather-detail-item"><span>降水量</span><span>${precipSum !== undefined ? precipSum : '--'}mm</span></div>
                             <div class="weather-detail-item"><span>最大風速</span><span>${windSpeed !== undefined ? windSpeed : '--'}m/s</span></div>
+                            ${snowfall !== null && snowfall !== undefined && snowfall > 0 ? `<div class="weather-detail-item"><span>降雪量</span><span>${snowfall}cm</span></div>` : ''}
                         </div>
                     `;
 
