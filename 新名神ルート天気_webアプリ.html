@@ -83,6 +83,35 @@
             font-family: inherit;
         }
 
+        .direction-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        #directionLabel {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        #swapBtn {
+            background: var(--primary-color);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        #swapBtn:active {
+            background: var(--primary-dark);
+        }
+
         /* Timeline style */
         .timeline {
             position: relative;
@@ -287,6 +316,11 @@
                 <label for="targetDate">日付選択:</label>
                 <input type="date" id="targetDate">
             </div>
+
+            <div class="direction-row">
+                <span id="directionLabel">名古屋 → 姫路</span>
+                <button id="swapBtn" type="button">⇄ 出発地と目的地を入れ替え</button>
+            </div>
         </header>
 
         <div class="traffic-section">
@@ -311,7 +345,7 @@
 
     <script>
         const routePoints = [
-            { id: 1, name: "名古屋（出発）", lat: 35.181, lon: 136.906 },
+            { id: 1, name: "名古屋", lat: 35.181, lon: 136.906 },
             { id: 2, name: "四日市JCT付近", lat: 34.965, lon: 136.625, roadAfter: "新名神高速道路" },
             { id: 3, name: "亀山JCT付近", lat: 34.856, lon: 136.455, roadAfter: "新名神高速道路" },
             { id: 4, name: "⛰️ 鈴鹿山脈越え（山間部・標高約470m）", lat: 34.900, lon: 136.365, roadAfter: "新名神高速道路" },
@@ -324,7 +358,7 @@
             { id: 11, name: "神戸JCT付近", lat: 34.883, lon: 135.228, roadAfter: "山陽自動車道" },
             { id: 12, name: "三木・吉川付近（盆地・標高約150m）", lat: 34.870, lon: 135.120, roadAfter: "山陽自動車道" },
             { id: 13, name: "加古川付近", lat: 34.757, lon: 134.841, roadAfter: "山陽自動車道" },
-            { id: 14, name: "姫路（到着）", lat: 34.815, lon: 134.685 }
+            { id: 14, name: "姫路", lat: 34.815, lon: 134.685 }
         ];
 
         // WMO Weather interpretation codes
@@ -394,31 +428,48 @@
             });
         }
 
+        let isReversed = false;
+        const displayNameById = {};
+
+        function getDisplayPoints() {
+            return isReversed ? [...routePoints].reverse() : [...routePoints];
+        }
+
         function renderInitialTimeline() {
             const timeline = document.getElementById('routeTimeline');
             timeline.innerHTML = '';
 
-            routePoints.forEach((point) => {
+            const displayPoints = getDisplayPoints();
+            displayPoints.forEach((point, idx) => {
+                const suffix = idx === 0 ? '（出発）' : (idx === displayPoints.length - 1 ? '（到着）' : '');
+                displayNameById[point.id] = point.name + suffix;
+
                 const itemDiv = document.createElement('div');
                 itemDiv.className = 'route-item';
                 itemDiv.innerHTML = `
                     <div class="route-dot"></div>
                     <div class="card" id="card-${point.id}">
                         <div class="location-header">
-                            <span class="location-name">${point.name}</span>
+                            <span class="location-name">${displayNameById[point.id]}</span>
                         </div>
                         <div class="loading-text" id="status-${point.id}">取得中…</div>
                     </div>
                 `;
                 timeline.appendChild(itemDiv);
 
-                if (point.roadAfter) {
-                    const roadDiv = document.createElement('div');
-                    roadDiv.className = 'road-section';
-                    roadDiv.innerHTML = `<span class="road-badge">${point.roadAfter}</span>`;
-                    timeline.appendChild(roadDiv);
+                if (idx < displayPoints.length - 1) {
+                    const next = displayPoints[idx + 1];
+                    const earlier = routePoints.indexOf(point) < routePoints.indexOf(next) ? point : next;
+                    if (earlier.roadAfter) {
+                        const roadDiv = document.createElement('div');
+                        roadDiv.className = 'road-section';
+                        roadDiv.innerHTML = `<span class="road-badge">${earlier.roadAfter}</span>`;
+                        timeline.appendChild(roadDiv);
+                    }
                 }
             });
+
+            document.getElementById('directionLabel').textContent = isReversed ? '姫路 → 名古屋' : '名古屋 → 姫路';
         }
 
         async function fetchWeatherData(selectedDate) {
@@ -428,7 +479,7 @@
                 card.className = 'card';
                 card.innerHTML = `
                     <div class="location-header">
-                        <span class="location-name">${point.name}</span>
+                        <span class="location-name">${displayNameById[point.id] || point.name}</span>
                     </div>
                     <div class="loading-text" id="status-${point.id}">取得中…</div>
                 `;
@@ -464,7 +515,7 @@
 
                     card.innerHTML = `
                         <div class="location-header">
-                            <span class="location-name">${point.name}</span>
+                            <span class="location-name">${displayNameById[point.id] || point.name}</span>
                             <div class="weather-info">
                                 <span>${weather.icon}</span>
                                 <span>${weather.text}</span>
@@ -484,7 +535,7 @@
                     console.error(error);
                     card.innerHTML = `
                         <div class="location-header">
-                            <span class="location-name">${point.name}</span>
+                            <span class="location-name">${displayNameById[point.id] || point.name}</span>
                         </div>
                         <div class="error-text">取得できませんでした</div>
                     `;
@@ -498,6 +549,13 @@
             renderInitialTimeline();
             const todayStr = formatDate(new Date());
             fetchWeatherData(todayStr);
+
+            document.getElementById('swapBtn').addEventListener('click', () => {
+                isReversed = !isReversed;
+                renderInitialTimeline();
+                const current = document.getElementById('targetDate').value || formatDate(new Date());
+                fetchWeatherData(current);
+            });
         });
     </script>
 </body>
