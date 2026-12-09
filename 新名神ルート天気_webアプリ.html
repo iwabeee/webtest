@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新名神ルート天気（名古屋→姫路）</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border-color: #e2e8f0;
+            --snow-bg: #fdf4ff;
+            --snow-border: #f0abfc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .notice {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            background: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .date-picker-wrapper {
+            background: var(--card-bg);
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .date-picker-wrapper label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .date-picker-wrapper input[type="date"] {
+            padding: 6px 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+        }
+
+        /* Timeline style */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 15px;
+            bottom: 15px;
+            width: 3px;
+            background-color: #cbd5e1;
+        }
+
+        .route-item {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .route-dot {
+            position: absolute;
+            left: -24px;
+            top: 14px;
+            width: 17px;
+            height: 17px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+            border: 3px solid var(--bg-color);
+            z-index: 2;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 14px 16px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+
+        .card.is-snow {
+            background-color: var(--snow-bg);
+            border-color: var(--snow-border);
+        }
+
+        .location-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+        }
+
+        .location-name {
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .weather-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 6px 12px;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            border-top: 1px solid var(--border-color);
+            padding-top: 8px;
+            margin-top: 8px;
+        }
+
+        .weather-detail-item {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .weather-detail-item span:last-child {
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .loading-text {
+            color: var(--text-sub);
+            font-style: italic;
+            font-size: 0.9rem;
+        }
+
+        .error-text {
+            color: #dc2626;
+            font-size: 0.9rem;
+        }
+
+        /* Road section badge */
+        .road-section {
+            display: flex;
+            align-items: center;
+            margin: 8px 0 8px 4px;
+            position: relative;
+        }
+
+        .road-section::before {
+            content: '';
+            position: absolute;
+            left: -17px;
+            top: -8px;
+            bottom: -8px;
+            width: 3px;
+            background-color: var(--primary-color);
+            z-index: 1;
+        }
+
+        .road-badge {
+            font-size: 0.75rem;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-left: 12px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        footer a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>新名神ルート天気（名古屋→姫路）</h1>
+            <div class="notice">取得できる範囲：本日から15日先まで（16日分・過去の日付は選べません）</div>
+            
+            <div class="date-picker-wrapper">
+                <label for="targetDate">日付選択:</label>
+                <input type="date" id="targetDate">
+            </div>
+        </header>
+
+        <div class="timeline" id="routeTimeline">
+            <!-- JavaScriptで動的生成 -->
+        </div>
+
+        <footer>
+            天気データ：<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br>
+            取得できる範囲は本日から15日先まで（16日分）
+        </footer>
+    </div>
+
+    <script>
+        const routePoints = [
+            { id: 1, name: "名古屋（出発）", lat: 35.181, lon: 136.906 },
+            { id: 2, name: "四日市JCT付近", lat: 34.965, lon: 136.625, roadAfter: "新名神高速道路" },
+            { id: 3, name: "亀山JCT付近", lat: 34.856, lon: 136.455, roadAfter: "新名神高速道路" },
+            { id: 4, name: "甲賀土山IC付近", lat: 34.953, lon: 136.283, roadAfter: "新名神高速道路" },
+            { id: 5, name: "草津・大津付近", lat: 34.998, lon: 135.962, roadAfter: "新名神高速道路" },
+            { id: 6, name: "城陽JCT付近", lat: 34.844, lon: 135.791, roadAfter: "新名神高速道路" },
+            { id: 7, name: "高槻JCT付近", lat: 34.868, lon: 135.617, roadAfter: "新名神高速道路" },
+            { id: 8, name: "川西IC付近", lat: 34.883, lon: 135.418, roadAfter: "新名神高速道路" },
+            { id: 9, name: "神戸JCT付近", lat: 34.883, lon: 135.228, roadAfter: "山陽自動車道" },
+            { id: 10, name: "加古川付近", lat: 34.757, lon: 134.841, roadAfter: "山陽自動車道" },
+            { id: 11, name: "姫路（到着）", lat: 34.815, lon: 134.685 }
+        ];
+
+        // WMO Weather interpretation codes
+        function getWeatherInfo(code) {
+            const weatherMap = {
+                0: { text: "快晴", icon: "☀️", isSnow: false },
+                1: { text: "晴れ", icon: "🌤️", isSnow: false },
+                2: { text: "晴れ時々くもり", icon: "⛅", isSnow: false },
+                3: { text: "くもり", icon: "☁️", isSnow: false },
+                45: { text: "霧", icon: "🌫️", isSnow: false },
+                48: { text: "霧", icon: "🌫️", isSnow: false },
+                51: { text: "霧雨", icon: "🌦️", isSnow: false },
+                53: { text: "霧雨", icon: "🌦️", isSnow: false },
+                55: { text: "霧雨", icon: "🌦️", isSnow: false },
+                56: { text: "着氷性の霧雨", icon: "🌦️", isSnow: false },
+                57: { text: "着氷性の霧雨", icon: "🌦️", isSnow: false },
+                61: { text: "小雨", icon: "🌧️", isSnow: false },
+                63: { text: "雨", icon: "🌧️", isSnow: false },
+                65: { text: "大雨", icon: "🌧️", isSnow: false },
+                66: { text: "着氷性の雨", icon: "🌧️", isSnow: false },
+                67: { text: "着氷性の雨", icon: "🌧️", isSnow: false },
+                71: { text: "小雪", icon: "🌨️", isSnow: true },
+                73: { text: "雪", icon: "🌨️", isSnow: true },
+                75: { text: "大雪", icon: "❄️", isSnow: true },
+                77: { text: "雪あられ", icon: "🌨️", isSnow: true },
+                80: { text: "にわか雨", icon: "🌦️", isSnow: false },
+                81: { text: "にわか雨", icon: "🌦️", isSnow: false },
+                82: { text: "にわか雨", icon: "🌦️", isSnow: false },
+                85: { text: "にわか雪", icon: "🌨️", isSnow: true },
+                86: { text: "にわか雪", icon: "🌨️", isSnow: true },
+                95: { text: "雷雨", icon: "⛈️", isSnow: false },
+                96: { text: "雹を伴う雷雨", icon: "⛈️", isSnow: false },
+                99: { text: "雹を伴う雷雨", icon: "⛈️", isSnow: false }
+            };
+            return weatherMap[code] || { text: "不明", icon: "❓", isSnow: false };
+        }
+
+        function formatDate(date) {
+            const y = date.getFullYear();
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const d = String(date.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function initDatepicker() {
+            const today = new Date();
+            const maxDate = new Date();
+            maxDate.setDate(today.getDate() + 15);
+
+            const dateInput = document.getElementById('targetDate');
+            const todayStr = formatDate(today);
+            const maxDateStr = formatDate(maxDate);
+
+            dateInput.min = todayStr;
+            dateInput.max = maxDateStr;
+            dateInput.value = todayStr;
+
+            dateInput.addEventListener('change', (e) => {
+                const val = e.target.value;
+                if (val < todayStr || val > maxDateStr) {
+                    alert("選択できるのは今日から15日先までです。本日の日付に戻します。");
+                    dateInput.value = todayStr;
+                    fetchWeatherData(todayStr);
+                } else {
+                    fetchWeatherData(val);
+                }
+            });
+        }
+
+        function renderInitialTimeline() {
+            const timeline = document.getElementById('routeTimeline');
+            timeline.innerHTML = '';
+
+            routePoints.forEach((point) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'route-item';
+                itemDiv.innerHTML = `
+                    <div class="route-dot"></div>
+                    <div class="card" id="card-${point.id}">
+                        <div class="location-header">
+                            <span class="location-name">${point.name}</span>
+                        </div>
+                        <div class="loading-text" id="status-${point.id}">取得中…</div>
+                    </div>
+                `;
+                timeline.appendChild(itemDiv);
+
+                if (point.roadAfter) {
+                    const roadDiv = document.createElement('div');
+                    roadDiv.className = 'road-section';
+                    roadDiv.innerHTML = `<span class="road-badge">${point.roadAfter}</span>`;
+                    timeline.appendChild(roadDiv);
+                }
+            });
+        }
+
+        async function fetchWeatherData(selectedDate) {
+            // まずカードをロード中に戻す
+            routePoints.forEach(point => {
+                const card = document.getElementById(`card-${point.id}`);
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="location-header">
+                        <span class="location-name">${point.name}</span>
+                    </div>
+                    <div class="loading-text" id="status-${point.id}">取得中…</div>
+                `;
+            });
+
+            // 各地点の天気を並行して取得
+            routePoints.forEach(async (point) => {
+                const card = document.getElementById(`card-${point.id}`);
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=${selectedDate}&end_date=${selectedDate}`;
+
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error('Network response was not ok');
+                    const data = await response.json();
+
+                    if (!data.daily || !data.daily.weather_code || data.daily.weather_code.length === 0) {
+                        throw new Error('Data structure invalid');
+                    }
+
+                    const code = data.daily.weather_code[0];
+                    const tMax = data.daily.temperature_2m_max[0];
+                    const tMin = data.daily.temperature_2m_min[0];
+                    const precipSum = data.daily.precipitation_sum[0];
+                    const precipProb = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[0] : 0;
+                    const windSpeed = data.daily.wind_speed_10m_max[0];
+
+                    const weather = getWeatherInfo(code);
+
+                    if (weather.isSnow) {
+                        card.classList.add('is-snow');
+                    }
+
+                    card.innerHTML = `
+                        <div class="location-header">
+                            <span class="location-name">${point.name}</span>
+                            <div class="weather-info">
+                                <span>${weather.icon}</span>
+                                <span>${weather.text}</span>
+                            </div>
+                        </div>
+                        <div class="weather-details">
+                            <div class="weather-detail-item"><span>最高 / 最低</span><span>${tMax !== undefined ? tMax : '--'}℃ / ${tMin !== undefined ? tMin : '--'}℃</span></div>
+                            <div class="weather-detail-item"><span>降水確率</span><span>${precipProb !== null && precipProb !== undefined ? precipProb : '--'}%</span></div>
+                            <div class="weather-detail-item"><span>降水量</span><span>${precipSum !== undefined ? precipSum : '--'}mm</span></div>
+                            <div class="weather-detail-item"><span>最大風速</span><span>${windSpeed !== undefined ? windSpeed : '--'}m/s</span></div>
+                        </div>
+                    `;
+
+                } catch (error) {
+                    console.error(error);
+                    card.innerHTML = `
+                        <div class="location-header">
+                            <span class="location-name">${point.name}</span>
+                        </div>
+                        <div class="error-text">取得できませんでした</div>
+                    `;
+                }
+            });
+        }
+
+        // 初期化実行
+        window.addEventListener('DOMContentLoaded', () => {
+            initDatepicker();
+            renderInitialTimeline();
+            const todayStr = formatDate(new Date());
+            fetchWeatherData(todayStr);
+        });
+    </script>
+</body>
+</html>
