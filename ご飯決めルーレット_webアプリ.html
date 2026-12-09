@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ご飯決めルーレット</title>
+    <style>
+        :root {
+            --primary: #ff6b6b;
+            --primary-dark: #ee5253;
+            --secondary: #ff9f43;
+            --background: #fff5f5;
+            --text: #2d3436;
+            --card-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        .roulette-container {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            margin: 10px auto;
+        }
+
+        canvas {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+        }
+
+        .pointer {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 25px solid var(--primary-dark);
+            z-index: 10;
+            filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+            transition: transform 0.1s, background-color 0.2s;
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn:disabled {
+            background-color: #b2bec3;
+            box-shadow: none;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-secondary {
+            background-color: #dfe6e9;
+            color: var(--text);
+            box-shadow: none;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 20px;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .result-section {
+            text-align: center;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .result-label {
+            font-size: 0.9rem;
+            color: #636e72;
+        }
+
+        .result-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .celebrate {
+            transform: scale(1.2);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 2px solid #dfe6e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--secondary);
+        }
+
+        .add-btn {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .item-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            max-height: 150px;
+            overflow-y: auto;
+            padding: 4px;
+        }
+
+        .item-tag {
+            background: #f1f2f6;
+            padding: 6px 12px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .item-tag button {
+            background: none;
+            border: none;
+            color: #ff4757;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            padding: 0 2px;
+        }
+
+        .actions-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 4px;
+            gap: 8px;
+        }
+
+        .actions-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .error-msg {
+            color: #ff4757;
+            font-size: 0.85rem;
+            text-align: center;
+            height: 1.2em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>🍽️ ご飯決めルーレット 🍽️</h1>
+
+        <div class="card result-section">
+            <div class="result-label">きまったメニュー</div>
+            <div id="resultText" class="result-text">なにを食べよう？</div>
+        </div>
+
+        <div class="roulette-container">
+            <div class="pointer"></div>
+            <canvas id="rouletteCanvas" width="600" height="600"></canvas>
+        </div>
+
+        <button id="spinBtn" class="btn">まわす！</button>
+        <div id="errorMsg" class="error-msg"></div>
+
+        <div class="card">
+            <h3>候補の追加</h3>
+            <div class="input-group">
+                <input type="text" id="newItemInput" placeholder="例: オムライス">
+                <button id="addBtn" class="add-btn">追加</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="actions-row">
+                <h3>候補一覧 (<span id="itemCount">0</span>件)</h3>
+                <div class="actions-buttons">
+                    <button id="clearAllBtn" class="btn btn-secondary">候補リセット</button>
+                </div>
+            </div>
+            <div id="itemList" class="item-list"></div>
+        </div>
+    </div>
+
+    <script>
+        const COLORS = [
+            "#ff7675", "#fab1a0", "#ffeaa7", "#55efc4", "#81ecec",
+            "#74b9ff", "#a29bfe", "#fd79a8", "#e17055", "#00b894"
+        ];
+
+        let items = [];
+        let currentAngle = 0;
+        let isSpinning = false;
+        let clearStep = 0;
+        let clearTimer = null;
+
+        const canvas = document.getElementById('rouletteCanvas');
+        const ctx = canvas.getContext('2d');
+        const spinBtn = document.getElementById('spinBtn');
+        const resultText = document.getElementById('resultText');
+        const newItemInput = document.getElementById('newItemInput');
+        const addBtn = document.getElementById('addBtn');
+        const itemList = document.getElementById('itemList');
+        const itemCount = document.getElementById('itemCount');
+        const clearAllBtn = document.getElementById('clearAllBtn');
+        const errorMsg = document.getElementById('errorMsg');
+
+        function loadItems() {
+            try {
+                const saved = localStorage.getItem('food_roulette_items_v2');
+                if (saved) {
+                    try {
+                        items = JSON.parse(saved);
+                    } catch (e) {
+                        items = [];
+                    }
+                } else {
+                    items = [];
+                }
+            } catch (e) {
+                items = [];
+            }
+        }
+
+        function saveItems() {
+            try {
+                localStorage.setItem('food_roulette_items_v2', JSON.stringify(items));
+            } catch (e) {
+                // Ignore localStorage errors (e.g., when access is restricted)
+            }
+        }
+
+        function drawRoulette(angle = 0) {
+            const width = canvas.width;
+            const height = canvas.height;
+            const center = width / 2;
+            const radius = center - 10;
+            const total = items.length;
+            const arcSize = total > 0 ? (2 * Math.PI) / total : 0;
+
+            ctx.clearRect(0, 0, width, height);
+
+            if (total === 0) {
+                // 候補が0件のときの仮描画（外枠と中心ピンのみ）
+                ctx.beginPath();
+                ctx.arc(center, center, radius, 0, 2 * Math.PI);
+                ctx.fillStyle = '#f1f2f6';
+                ctx.fill();
+                ctx.strokeStyle = '#b2bec3';
+                ctx.lineWidth = 5;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.arc(center, center, 15, 0, 2 * Math.PI);
+                ctx.fillStyle = '#ffffff';
+                ctx.fill();
+                ctx.strokeStyle = '#dfe6e9';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                return;
+            }
+
+            for (let i = 0; i < total; i++) {
+                const startAngle = angle + i * arcSize;
+                const endAngle = startAngle + arcSize;
+
+                // 扇形の描画
+                ctx.beginPath();
+                ctx.moveTo(center, center);
+                ctx.arc(center, center, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = COLORS[i % COLORS.length];
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+
+                // テキストの描画
+                ctx.save();
+                ctx.translate(center, center);
+                ctx.rotate(startAngle + arcSize / 2);
+                ctx.textAlign = 'right';
+                ctx.fillStyle = '#2d3436';
+                ctx.font = 'bold 24px sans-serif';
+                
+                // 文字が長すぎる場合の調整
+                let text = items[i];
+                if (text.length > 7) {
+                    text = text.substring(0, 6) + '…';
+                }
+                
+                ctx.fillText(text, radius - 30, 8);
+                ctx.restore();
+            }
+
+            // 外枠
+            ctx.beginPath();
+            ctx.arc(center, center, radius, 0, 2 * Math.PI);
+            ctx.strokeStyle = '#b2bec3';
+            ctx.lineWidth = 5;
+            ctx.stroke();
+
+            // 中心ピン
+            ctx.beginPath();
+            ctx.arc(center, center, 15, 0, 2 * Math.PI);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.strokeStyle = '#dfe6e9';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+        }
+
+        function updateUI() {
+            itemCount.textContent = items.length;
+            itemList.innerHTML = '';
+            
+            if (items.length === 0) {
+                const emptyMsg = document.createElement('div');
+                emptyMsg.style.color = '#636e72';
+                emptyMsg.style.fontSize = '0.9rem';
+                emptyMsg.style.width = '100%';
+                emptyMsg.style.textAlign = 'center';
+                emptyMsg.style.padding = '10px 0';
+                emptyMsg.textContent = '候補がありません';
+                itemList.appendChild(emptyMsg);
+            } else {
+                items.forEach((item, index) => {
+                    const tag = document.createElement('div');
+                    tag.className = 'item-tag';
+                    tag.innerHTML = `
+                        <span>${item}</span>
+                        <button onclick="removeItem(${index})">&times;</button>
+                    `;
+                    itemList.appendChild(tag);
+                });
+            }
+
+            if (items.length < 2) {
+                spinBtn.disabled = true;
+                errorMsg.textContent = 'ルーレットを回すには2件以上の候補が必要です';
+            } else {
+                spinBtn.disabled = false;
+                errorMsg.textContent = '';
+            }
+
+            drawRoulette(currentAngle);
+        }
+
+        window.removeItem = function(index) {
+            if (isSpinning) return;
+            items.splice(index, 1);
+            saveItems();
+            updateUI();
+        };
+
+        function addItem() {
+            const text = newItemInput.value.trim();
+            if (!text) return;
+            if (items.includes(text)) {
+                errorMsg.textContent = 'すでに同じ候補が存在します';
+                return;
+            }
+            items.push(text);
+            newItemInput.value = '';
+            errorMsg.textContent = '';
+            saveItems();
+            updateUI();
+        }
+
+        addBtn.addEventListener('click', addItem);
+        newItemInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') addItem();
+        });
+
+        clearAllBtn.addEventListener('click', () => {
+            if (isSpinning) return;
+            
+            if (clearStep === 0) {
+                clearStep = 1;
+                clearAllBtn.textContent = '本当に消しますか？';
+                clearAllBtn.style.backgroundColor = '#ff4757';
+                clearAllBtn.style.color = '#ffffff';
+                
+                if (clearTimer) clearTimeout(clearTimer);
+                clearTimer = setTimeout(() => {
+                    clearStep = 0;
+                    clearAllBtn.textContent = '候補リセット';
+                    clearAllBtn.style.backgroundColor = '';
+                    clearAllBtn.style.color = '';
+                }, 3000);
+            } else {
+                if (clearTimer) clearTimeout(clearTimer);
+                clearStep = 0;
+                clearAllBtn.textContent = '候補リセット';
+                clearAllBtn.style.backgroundColor = '';
+                clearAllBtn.style.color = '';
+
+                items = [];
+                saveItems();
+                updateUI();
+                resultText.textContent = 'なにを食べよう？';
+                resultText.classList.remove('celebrate');
+            }
+        });
+
+        spinBtn.addEventListener('click', () => {
+            if (isSpinning || items.length < 2) return;
+
+            isSpinning = true;
+            spinBtn.disabled = true;
+            newItemInput.disabled = true;
+            addBtn.disabled = true;
+            clearAllBtn.disabled = true;
+            resultText.classList.remove('celebrate');
+            resultText.textContent = 'ジャッジ中……';
+
+            const total = items.length;
+            const arcSize = (2 * Math.PI) / total;
+            
+            const winningIndex = Math.floor(Math.random() * total);
+
+            const extraRounds = 2 * Math.PI * (5 + Math.floor(Math.random() * 3));
+            
+            const targetCenterAngle = (3 * Math.PI / 2) - (winningIndex * arcSize + arcSize / 2);
+            
+            const delta = ((targetCenterAngle - currentAngle) % (2 * Math.PI) + (2 * Math.PI)) % (2 * Math.PI);
+            
+            const distance = extraRounds + delta;
+
+            const startAngleValue = currentAngle;
+
+            const startTime = performance.now();
+            const duration = 4500; // 4.5秒
+
+            function spinAnimation(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // easeOutCubic
+                const ease = 1 - Math.pow(1 - progress, 3);
+
+                currentAngle = startAngleValue + distance * ease;
+                drawRoulette(currentAngle);
+
+                if (progress < 1) {
+                    requestAnimationFrame(spinAnimation);
+                } else {
+                    isSpinning = false;
+                    spinBtn.disabled = false;
+                    newItemInput.disabled = false;
+                    addBtn.disabled = false;
+                    clearAllBtn.disabled = false;
+                    
+                    // 結果確定
+                    resultText.textContent = items[winningIndex];
+                    resultText.classList.add('celebrate');
+                }
+            }
+
+            requestAnimationFrame(spinAnimation);
+        });
+
+        // 初期化実行
+        loadItems();
+        updateUI();
+    </script>
+</body>
+</html>
