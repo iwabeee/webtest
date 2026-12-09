@@ -1,0 +1,30 @@
+name: 新名神ルート天気データ更新
+
+on:
+  schedule:
+    # 06:30 JST = 21:30 UTC (Actions のスケジュールは混雑で遅れることがある)
+    - cron: '30 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: 日本気象協会（tenki.jp）の予報から data.json を生成
+        run: |
+          python3 tools/build_data.py data.json
+          python3 -c "import json; d=json.load(open('data.json')); assert len(d['points']) == 14, 'incomplete data'; print('points:', len(d['points']), 'updated:', d['updated'])"
+
+      - name: data.json をコミット
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          git diff --cached --quiet || git commit -m "新名神ルート天気データ更新"
+          git push
