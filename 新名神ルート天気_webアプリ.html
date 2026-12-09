@@ -112,6 +112,14 @@
             background: var(--primary-dark);
         }
 
+        .source-info {
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+            min-height: 1em;
+        }
+
         /* Timeline style */
         .timeline {
             position: relative;
@@ -310,7 +318,7 @@
     <div class="container">
         <header>
             <h1>新名神ルート天気（名古屋→姫路）</h1>
-            <div class="notice">取得できる範囲：本日から15日先まで（16日分・過去の日付は選べません）</div>
+            <div class="notice">取得できる範囲：本日から15日先まで（14日先までは日本気象協会の予報、それより先はモデル予報・過去の日付は選べません）</div>
             
             <div class="date-picker-wrapper">
                 <label for="targetDate">日付選択:</label>
@@ -321,6 +329,8 @@
                 <span id="directionLabel">名古屋 → 姫路</span>
                 <button id="swapBtn" type="button">⇄ 出発地と目的地を入れ替え</button>
             </div>
+
+            <div id="sourceInfo" class="source-info"></div>
         </header>
 
         <div class="traffic-section">
@@ -337,8 +347,8 @@
         </div>
 
         <footer>
-            天気データ：<a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a><br>
-            取得できる範囲は本日から15日先まで（16日分）<br>
+            天気データ：日本気象協会 tenki.jp（モコモコが毎朝確認した予報）／ <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>（モデル予報）<br>
+            取得できる範囲は本日から15日先まで<br>
             交通情報：iHighway／NEXCO中日本（リンク先は開いた時点の最新情報）
         </footer>
     </div>
@@ -472,6 +482,73 @@
             document.getElementById('directionLabel').textContent = isReversed ? '姫路 → 名古屋' : '名古屋 → 姫路';
         }
 
+        let checkedData = null;
+
+        function iconForText(t) {
+            if (t.includes('雪')) return t.includes('大雪') ? '❄️' : '🌨️';
+            if (t.includes('雷')) return '⛈️';
+            if (t.includes('雨')) return t.includes('晴') ? '🌦️' : '🌧️';
+            if (t.includes('晴') && t.includes('曇')) return '⛅';
+            if (t.includes('晴')) return '☀️';
+            if (t.includes('曇')) return '☁️';
+            return '🌤️';
+        }
+
+        async function loadCheckedData() {
+            try {
+                const res = await fetch('data.json', { cache: 'no-store' });
+                if (!res.ok) return;
+                checkedData = await res.json();
+            } catch (e) {
+                checkedData = null;
+            }
+        }
+
+        function checkedDayFor(point, date) {
+            if (!checkedData || !checkedData.points) return null;
+            const p = checkedData.points[String(point.id)];
+            if (!p || !p.days) return null;
+            return p.days[date] || null;
+        }
+
+        function renderChecked(card, point, day) {
+            if (day.weather.includes('雪')) {
+                card.classList.add('is-snow');
+            }
+            card.innerHTML = `
+                <div class="location-header">
+                    <span class="location-name">${displayNameById[point.id] || point.name}</span>
+                    <div class="weather-info">
+                        <span>${iconForText(day.weather)}</span>
+                        <span>${day.weather}</span>
+                    </div>
+                </div>
+                <div class="weather-details">
+                    <div class="weather-detail-item"><span>最高気温</span><span>${day.tmax}℃</span></div>
+                    <div class="weather-detail-item"><span>最低気温</span><span>${day.tmin}℃</span></div>
+                    <div class="weather-detail-item"><span>降水確率</span><span>${day.pop !== null && day.pop !== undefined ? day.pop + '%' : '―'}</span></div>
+                    <div class="weather-detail-item"><span>降水量</span><span>${day.precip !== null && day.precip !== undefined ? day.precip + 'mm' : '―'}</span></div>
+                </div>
+            `;
+        }
+
+        function updateSourceInfo(selectedDate) {
+            const el = document.getElementById('sourceInfo');
+            if (!el) return;
+            let tenkiCount = 0;
+            routePoints.forEach(p => { if (checkedDayFor(p, selectedDate)) tenkiCount++; });
+            if (checkedData && tenkiCount === routePoints.length) {
+                const d = new Date(checkedData.updated);
+                const hh = String(d.getHours()).padStart(2, '0');
+                const mm = String(d.getMinutes()).padStart(2, '0');
+                el.textContent = `表示中：日本気象協会（tenki.jp）の予報（${d.getMonth() + 1}月${d.getDate()}日 ${hh}:${mm} 確認）`;
+            } else if (checkedData && tenkiCount > 0) {
+                el.textContent = '表示中：日本気象協会（tenki.jp）の予報（一部の地点・日付はモデル予報）';
+            } else {
+                el.textContent = '表示中：モデル予報（Open-Meteo）';
+            }
+        }
+
         async function fetchWeatherData(selectedDate) {
             // まずカードをロード中に戻す
             routePoints.forEach(point => {
@@ -485,9 +562,16 @@
                 `;
             });
 
-            // 各地点の天気を並行して取得
+            updateSourceInfo(selectedDate);
+
+            // 各地点の天気を表示（確認済みデータがあればそちらを優先）
             routePoints.forEach(async (point) => {
                 const card = document.getElementById(`card-${point.id}`);
+                const checkedDay = checkedDayFor(point, selectedDate);
+                if (checkedDay) {
+                    renderChecked(card, point, checkedDay);
+                    return;
+                }
                 const url = `https://api.open-meteo.com/v1/forecast?latitude=${point.lat}&longitude=${point.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,snowfall_sum&wind_speed_unit=ms&timezone=Asia%2FTokyo&start_date=${selectedDate}&end_date=${selectedDate}`;
 
                 try {
@@ -544,9 +628,10 @@
         }
 
         // 初期化実行
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             initDatepicker();
             renderInitialTimeline();
+            await loadCheckedData();
             const todayStr = formatDate(new Date());
             fetchWeatherData(todayStr);
 
