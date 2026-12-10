@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T09:59+09:00",
+ "updated": "2026-12-10T10:09+09:00",
  "source": "日本気象協会 tenki.jp",
  "points": {
   "1": {
@@ -10,7 +10,7 @@
      "tmax": 12,
      "tmin": 11,
      "pop": 80,
-     "precip": 7
+     "precip": 8
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -20,7 +20,7 @@
      "precip": 0
     },
     "2026-12-12": {
-     "weather": "晴時々曇",
+     "weather": "曇のち晴",
      "tmax": 17,
      "tmin": 10,
      "pop": 20,
@@ -109,11 +109,11 @@
    "city": "四日市市",
    "days": {
     "2026-12-10": {
-     "weather": "雨時々曇",
+     "weather": "雨",
      "tmax": 12,
      "tmin": 10,
      "pop": 80,
-     "precip": 7
+     "precip": 8
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -212,11 +212,11 @@
    "city": "亀山市",
    "days": {
     "2026-12-10": {
-     "weather": "雨時々曇",
+     "weather": "雨",
      "tmax": 11,
      "tmin": 8,
      "pop": 80,
-     "precip": 6
+     "precip": 7
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -235,7 +235,7 @@
     "2026-12-13": {
      "weather": "晴のち曇",
      "tmax": 14,
-     "tmin": 4,
+     "tmin": 5,
      "pop": 40,
      "precip": 0
     },
@@ -315,11 +315,11 @@
    "city": "亀山市",
    "days": {
     "2026-12-10": {
-     "weather": "雨時々曇",
+     "weather": "雨",
      "tmax": 11,
      "tmin": 8,
      "pop": 80,
-     "precip": 6
+     "precip": 7
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -338,7 +338,7 @@
     "2026-12-13": {
      "weather": "晴のち曇",
      "tmax": 14,
-     "tmin": 4,
+     "tmin": 5,
      "pop": 40,
      "precip": 0
     },
@@ -422,14 +422,14 @@
      "tmax": 12,
      "tmin": 8,
      "pop": 90,
-     "precip": 13
+     "precip": 15
     },
     "2026-12-11": {
      "weather": "曇一時雨",
      "tmax": 17,
      "tmin": 10,
      "pop": 70,
-     "precip": 1
+     "precip": 0
     },
     "2026-12-12": {
      "weather": "晴時々曇",
@@ -525,14 +525,14 @@
      "tmax": 12,
      "tmin": 8,
      "pop": 90,
-     "precip": 13
+     "precip": 15
     },
     "2026-12-11": {
      "weather": "曇一時雨",
      "tmax": 17,
      "tmin": 10,
      "pop": 70,
-     "precip": 1
+     "precip": 0
     },
     "2026-12-12": {
      "weather": "晴時々曇",
@@ -628,13 +628,13 @@
      "tmax": 13,
      "tmin": 9,
      "pop": 90,
-     "precip": 19
+     "precip": 21
     },
     "2026-12-11": {
      "weather": "曇一時雨",
      "tmax": 17,
      "tmin": 11,
-     "pop": 60,
+     "pop": 70,
      "precip": 0
     },
     "2026-12-12": {
@@ -728,23 +728,23 @@
    "days": {
     "2026-12-10": {
      "weather": "雨時々曇",
-     "tmax": 13,
+     "tmax": 14,
      "tmin": 9,
      "pop": 90,
-     "precip": 15
+     "precip": 23
     },
     "2026-12-11": {
      "weather": "曇一時雨",
      "tmax": 18,
      "tmin": 11,
      "pop": 60,
-     "precip": 0
+     "precip": 1
     },
     "2026-12-12": {
      "weather": "晴時々曇",
      "tmax": 16,
-     "tmin": 8,
-     "pop": 20,
+     "tmin": 7,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-13": {
@@ -834,7 +834,7 @@
      "tmax": 14,
      "tmin": 10,
      "pop": 90,
-     "precip": 10
+     "precip": 16
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -847,7 +847,7 @@
      "weather": "晴時々曇",
      "tmax": 17,
      "tmin": 8,
-     "pop": 20,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-13": {
@@ -937,11 +937,11 @@
      "tmax": 15,
      "tmin": 10,
      "pop": 90,
-     "precip": 16
+     "precip": 19
     },
     "2026-12-11": {
      "weather": "雨のち曇",
-     "tmax": 18,
+     "tmax": 17,
      "tmin": 11,
      "pop": 60,
      "precip": 0
@@ -950,7 +950,7 @@
      "weather": "晴時々曇",
      "tmax": 16,
      "tmin": 8,
-     "pop": 20,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-13": {
@@ -1039,8 +1039,8 @@
      "weather": "雨時々曇",
      "tmax": 15,
      "tmin": 12,
-     "pop": 90,
-     "precip": 7
+     "pop": 80,
+     "precip": 6
     },
     "2026-12-11": {
      "weather": "曇一時雨",
@@ -1140,16 +1140,16 @@
    "days": {
     "2026-12-10": {
      "weather": "雨時々曇",
-     "tmax": 13,
+     "tmax": 14,
      "tmin": 10,
      "pop": 90,
-     "precip": 13
+     "precip": 12
     },
     "2026-12-11": {
-     "weather": "晴のち曇",
+     "weather": "曇一時雨",
      "tmax": 17,
      "tmin": 10,
-     "pop": 40,
+     "pop": 60,
      "precip": 0
     },
     "2026-12-12": {
@@ -1242,17 +1242,17 @@
    "city": "加古川市",
    "days": {
     "2026-12-10": {
-     "weather": "曇時々雨",
+     "weather": "雨時々曇",
      "tmax": 14,
      "tmin": 10,
      "pop": 90,
      "precip": 9
     },
     "2026-12-11": {
-     "weather": "晴のち曇",
+     "weather": "曇一時雨",
      "tmax": 18,
      "tmin": 11,
-     "pop": 40,
+     "pop": 60,
      "precip": 0
     },
     "2026-12-12": {
@@ -1348,11 +1348,11 @@
      "weather": "雨時々曇",
      "tmax": 14,
      "tmin": 10,
-     "pop": 70,
-     "precip": 1
+     "pop": 60,
+     "precip": 2
     },
     "2026-12-11": {
-     "weather": "晴時々曇",
+     "weather": "晴のち曇",
      "tmax": 18,
      "tmin": 10,
      "pop": 40,
@@ -1360,7 +1360,7 @@
     },
     "2026-12-12": {
      "weather": "晴時々曇",
-     "tmax": 17,
+     "tmax": 16,
      "tmin": 8,
      "pop": 20,
      "precip": 0
