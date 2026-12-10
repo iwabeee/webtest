@@ -120,6 +120,63 @@
             min-height: 1em;
         }
 
+        .update-action-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .update-notice {
+            font-size: 0.75rem;
+            color: #b45309;
+            font-weight: 700;
+            margin-bottom: 4px;
+            display: none;
+        }
+
+        .update-meta {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+            display: none;
+        }
+
+        .update-btn {
+            display: inline-block;
+            font-size: 0.85rem;
+            padding: 6px 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+
+        .update-btn.normal {
+            background: #e2e8f0;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .update-btn.normal:hover {
+            background: #cbd5e1;
+        }
+
+        .update-btn.urgent {
+            background: #f59e0b;
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+        }
+
+        .update-btn.urgent:hover {
+            background: #d97706;
+        }
+
+        .update-desc {
+            font-size: 0.7rem;
+            color: var(--text-sub);
+            margin-top: 4px;
+        }
+
         /* Timeline style */
         .timeline {
             position: relative;
@@ -331,6 +388,12 @@
             </div>
 
             <div id="sourceInfo" class="source-info"></div>
+            <div class="update-action-container">
+                <div id="updateNotice" class="update-notice">データが古くなっています</div>
+                <div id="updateMeta" class="update-meta"></div>
+                <a href="https://github.com/iwabeee/webtest/actions/workflows/update-weather-data.yml" target="_blank" rel="noopener" id="updateBtn" class="update-btn normal">データを更新する</a>
+                <div class="update-desc">GitHubの画面で「Run workflow」を押すと最新データに更新されます（反映まで1〜2分かかります）</div>
+            </div>
         </header>
 
         <div class="traffic-section">
@@ -497,10 +560,55 @@
         async function loadCheckedData() {
             try {
                 const res = await fetch('data.json', { cache: 'no-store' });
-                if (!res.ok) return;
+                if (!res.ok) throw new Error();
                 checkedData = await res.json();
             } catch (e) {
                 checkedData = null;
+            }
+            updateUpdateButtonStyle();
+        }
+
+        function updateUpdateButtonStyle() {
+            const updateBtn = document.getElementById('updateBtn');
+            const updateNotice = document.getElementById('updateNotice');
+            const updateMeta = document.getElementById('updateMeta');
+            if (!updateBtn || !updateNotice || !updateMeta) return;
+
+            let isToday = false;
+
+            if (checkedData && checkedData.updated) {
+                const updatedDate = new Date(checkedData.updated);
+                
+                // 利用者のローカル日付で「今日」を判定
+                const now = new Date();
+                
+                const dUpdated = new Date(updatedDate.getFullYear(), updatedDate.getMonth(), updatedDate.getDate());
+                const dToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                
+                const diffTime = dToday.getTime() - dUpdated.getTime();
+                const diffDays = Math.round(diffTime / (1000 * 60 * 60 * 24));
+
+                if (diffDays === 0) {
+                    // 今日の場合
+                    isToday = true;
+                    const month = updatedDate.getMonth() + 1;
+                    const date = updatedDate.getDate();
+                    const hours = String(updatedDate.getHours()).padStart(2, '0');
+                    const minutes = String(updatedDate.getMinutes()).padStart(2, '0');
+                    updateMeta.textContent = `データ更新：${month}月${date}日 ${hours}:${minutes}`;
+                }
+            }
+
+            if (isToday) {
+                // 仕様1: updatedが今日の場合のみ
+                updateBtn.className = 'update-btn normal';
+                updateNotice.style.display = 'none';
+                updateMeta.style.display = 'block';
+            } else {
+                // 仕様2: updatedが昨日以前の場合、または確認済みデータが読み込めなかった場合
+                updateBtn.className = 'update-btn urgent';
+                updateNotice.style.display = 'block';
+                updateMeta.style.display = 'none';
             }
         }
 
