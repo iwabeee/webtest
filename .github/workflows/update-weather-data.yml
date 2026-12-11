@@ -2,8 +2,10 @@ name: 新名神ルート天気データ更新
 
 on:
   schedule:
-    # 05:55 JST = 20:55 UTC (Actions のスケジュールは混雑で遅れることがある)
+    # 05:55 JST = 20:55 UTC / 予備 06:55 JST = 21:55 UTC / 予備 08:00 JST = 23:00 UTC
     - cron: '55 20 * * *'
+    - cron: '55 21 * * *'
+    - cron: '0 23 * * *'
   workflow_dispatch:
 
 permissions:
