@@ -1,48 +1,247 @@
 {
- "updated": "2026-12-11T19:41+09:00",
+ "updated": "2026-12-12T10:14+09:00",
  "source": "日本気象協会 tenki.jp",
  "points": {
   "1": {
    "city": "名古屋市",
    "days": {
-    "2026-12-11": {
-     "weather": "晴のち曇",
-     "tmax": 18,
-     "tmin": 11,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
-     "weather": "曇のち晴",
+     "weather": "晴",
      "tmax": 17,
      "tmin": 11,
      "pop": 20,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "晴のち曇",
+     "weather": "曇一時雨",
      "tmax": 13,
+     "tmin": 8,
+     "pop": 60,
+     "precip": 0
+    },
+    "2026-12-14": {
+     "weather": "雨のち晴",
+     "tmax": 14,
+     "tmin": 10,
+     "pop": 90,
+     "precip": 11
+    },
+    "2026-12-15": {
+     "weather": "晴のち曇",
+     "tmax": 14,
+     "tmin": 7,
+     "pop": 30,
+     "precip": 0
+    },
+    "2026-12-16": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 6,
+     "pop": 30,
+     "precip": 0
+    },
+    "2026-12-17": {
+     "weather": "雨時々曇",
+     "tmax": 10,
+     "tmin": 7,
+     "pop": 80,
+     "precip": 11
+    },
+    "2026-12-18": {
+     "weather": "晴時々曇",
+     "tmax": 16,
+     "tmin": 10,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち曇",
+     "tmax": 14,
      "tmin": 7,
      "pop": 40,
      "precip": 0
     },
-    "2026-12-14": {
+    "2026-12-20": {
      "weather": "雨時々曇",
+     "tmax": 11,
+     "tmin": 9,
+     "pop": 90,
+     "precip": 29
+    },
+    "2026-12-21": {
+     "weather": "晴時々曇",
      "tmax": 14,
      "tmin": 9,
-     "pop": 80,
-     "precip": 9
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-22": {
+     "weather": "曇時々晴",
+     "tmax": 13,
+     "tmin": 6,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-23": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 4,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-24": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 30,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 4,
+     "pop": 40,
+     "precip": null
+    }
+   }
+  },
+  "2": {
+   "city": "四日市市",
+   "days": {
+    "2026-12-12": {
+     "weather": "晴",
+     "tmax": 17,
+     "tmin": 9,
+     "pop": 10,
+     "precip": 0
+    },
+    "2026-12-13": {
+     "weather": "曇一時雨",
+     "tmax": 14,
+     "tmin": 6,
+     "pop": 60,
+     "precip": 0
+    },
+    "2026-12-14": {
+     "weather": "雨のち晴",
+     "tmax": 14,
+     "tmin": 9,
+     "pop": 90,
+     "precip": 11
     },
     "2026-12-15": {
-     "weather": "晴",
+     "weather": "晴時々曇",
+     "tmax": 14,
+     "tmin": 6,
+     "pop": 30,
+     "precip": 0
+    },
+    "2026-12-16": {
+     "weather": "曇時々晴",
+     "tmax": 14,
+     "tmin": 6,
+     "pop": 30,
+     "precip": 0
+    },
+    "2026-12-17": {
+     "weather": "雨時々曇",
+     "tmax": 10,
+     "tmin": 7,
+     "pop": 80,
+     "precip": 10
+    },
+    "2026-12-18": {
+     "weather": "曇のち晴",
+     "tmax": 16,
+     "tmin": 9,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち曇",
+     "tmax": 15,
+     "tmin": 6,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-20": {
+     "weather": "雨時々曇",
+     "tmax": 11,
+     "tmin": 8,
+     "pop": 90,
+     "precip": 34
+    },
+    "2026-12-21": {
+     "weather": "曇のち晴",
      "tmax": 14,
      "tmin": 7,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-22": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-23": {
+     "weather": "曇のち晴",
+     "tmax": 14,
+     "tmin": 4,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-24": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 30,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 4,
+     "pop": 40,
+     "precip": null
+    }
+   }
+  },
+  "3": {
+   "city": "亀山市",
+   "days": {
+    "2026-12-12": {
+     "weather": "晴",
+     "tmax": 16,
+     "tmin": 9,
+     "pop": 10,
+     "precip": 0
+    },
+    "2026-12-13": {
+     "weather": "曇一時雨",
+     "tmax": 14,
+     "tmin": 6,
+     "pop": 60,
+     "precip": 0
+    },
+    "2026-12-14": {
+     "weather": "雨のち曇",
+     "tmax": 13,
+     "tmin": 9,
+     "pop": 80,
+     "precip": 8
+    },
+    "2026-12-15": {
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 6,
      "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
      "weather": "曇時々晴",
-     "tmax": 12,
+     "tmax": 13,
      "tmin": 5,
      "pop": 30,
      "precip": 0
@@ -51,259 +250,60 @@
      "weather": "曇時々雨",
      "tmax": 11,
      "tmin": 7,
-     "pop": 70,
-     "precip": 5
+     "pop": 80,
+     "precip": 7
     },
     "2026-12-18": {
-     "weather": "雨のち晴",
-     "tmax": 15,
-     "tmin": 10,
-     "pop": 50,
-     "precip": 5
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 14,
-     "tmin": 8,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
-     "weather": "雨時々曇",
-     "tmax": 11,
-     "tmin": 8,
-     "pop": 90,
-     "precip": 17
-    },
-    "2026-12-21": {
-     "weather": "晴一時雨",
-     "tmax": 15,
-     "tmin": 8,
-     "pop": 50,
-     "precip": 1
-    },
-    "2026-12-22": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 6,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-24": {
-     "weather": "曇のち晴",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 30,
-     "precip": null
-    }
-   }
-  },
-  "2": {
-   "city": "四日市市",
-   "days": {
-    "2026-12-11": {
-     "weather": "曇時々晴",
-     "tmax": 19,
-     "tmin": 11,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-12": {
-     "weather": "曇のち晴",
-     "tmax": 17,
-     "tmin": 10,
-     "pop": 30,
-     "precip": 0
-    },
-    "2026-12-13": {
-     "weather": "曇時々晴",
-     "tmax": 14,
-     "tmin": 6,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-14": {
-     "weather": "雨のち曇",
-     "tmax": 14,
-     "tmin": 9,
-     "pop": 80,
-     "precip": 10
-    },
-    "2026-12-15": {
      "weather": "晴時々曇",
-     "tmax": 13,
-     "tmin": 6,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-16": {
-     "weather": "曇時々晴",
-     "tmax": 12,
-     "tmin": 4,
+     "tmax": 15,
+     "tmin": 8,
      "pop": 40,
      "precip": 0
     },
-    "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 12,
-     "tmin": 7,
-     "pop": 70,
-     "precip": 5
-    },
-    "2026-12-18": {
-     "weather": "雨のち晴",
-     "tmax": 15,
-     "tmin": 9,
-     "pop": 50,
-     "precip": 4
-    },
     "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 15,
-     "tmin": 6,
+     "weather": "晴のち曇",
+     "tmax": 14,
+     "tmin": 5,
      "pop": 40,
      "precip": 0
     },
     "2026-12-20": {
      "weather": "雨時々曇",
-     "tmax": 12,
-     "tmin": 7,
+     "tmax": 11,
+     "tmin": 8,
      "pop": 90,
-     "precip": 27
+     "precip": 28
     },
     "2026-12-21": {
      "weather": "曇のち晴",
-     "tmax": 14,
-     "tmin": 8,
+     "tmax": 13,
+     "tmin": 6,
      "pop": 40,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "晴のち曇",
-     "tmax": 14,
-     "tmin": 5,
-     "pop": 30,
-     "precip": null
-    },
-    "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 30,
-     "precip": null
-    },
-    "2026-12-24": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 30,
-     "precip": null
-    }
-   }
-  },
-  "3": {
-   "city": "亀山市",
-   "days": {
-    "2026-12-11": {
-     "weather": "曇時々晴",
-     "tmax": 18,
-     "tmin": 11,
+     "weather": "曇のち晴",
+     "tmax": 12,
+     "tmin": 4,
      "pop": 20,
      "precip": 0
     },
-    "2026-12-12": {
-     "weather": "曇のち晴",
-     "tmax": 16,
-     "tmin": 9,
-     "pop": 30,
-     "precip": 0
-    },
-    "2026-12-13": {
-     "weather": "曇一時雨",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 70,
-     "precip": 0
-    },
-    "2026-12-14": {
-     "weather": "雨のち曇",
-     "tmax": 13,
-     "tmin": 9,
-     "pop": 80,
-     "precip": 9
-    },
-    "2026-12-15": {
+    "2026-12-23": {
      "weather": "晴",
-     "tmax": 11,
-     "tmin": 5,
-     "pop": 10,
-     "precip": 0
-    },
-    "2026-12-16": {
-     "weather": "曇時々晴",
-     "tmax": 11,
-     "tmin": 3,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-17": {
-     "weather": "曇",
-     "tmax": 12,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 14,
-     "tmin": 8,
-     "pop": 50,
-     "precip": 3
-    },
-    "2026-12-19": {
-     "weather": "晴のち曇",
-     "tmax": 14,
-     "tmin": 6,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
-     "weather": "雨時々曇",
-     "tmax": 11,
-     "tmin": 6,
-     "pop": 90,
-     "precip": 25
-    },
-    "2026-12-21": {
-     "weather": "曇のち晴",
      "tmax": 13,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-22": {
-     "weather": "曇時々晴",
-     "tmax": 12,
-     "tmin": 4,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
      "tmin": 3,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
      "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 4,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "晴のち曇",
      "tmax": 12,
      "tmin": 3,
      "pop": 40,
@@ -314,25 +314,18 @@
   "4": {
    "city": "亀山市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇時々晴",
-     "tmax": 18,
-     "tmin": 11,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
-     "weather": "曇のち晴",
+     "weather": "晴",
      "tmax": 16,
      "tmin": 9,
-     "pop": 30,
+     "pop": 10,
      "precip": 0
     },
     "2026-12-13": {
      "weather": "曇一時雨",
-     "tmax": 13,
-     "tmin": 5,
-     "pop": 70,
+     "tmax": 14,
+     "tmin": 6,
+     "pop": 60,
      "precip": 0
     },
     "2026-12-14": {
@@ -340,73 +333,80 @@
      "tmax": 13,
      "tmin": 9,
      "pop": 80,
-     "precip": 9
+     "precip": 8
     },
     "2026-12-15": {
-     "weather": "晴",
-     "tmax": 11,
-     "tmin": 5,
-     "pop": 10,
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 6,
+     "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
      "weather": "曇時々晴",
-     "tmax": 11,
-     "tmin": 3,
-     "pop": 40,
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "曇",
-     "tmax": 12,
+     "weather": "曇時々雨",
+     "tmax": 11,
      "tmin": 7,
-     "pop": 40,
-     "precip": 0
+     "pop": 80,
+     "precip": 7
     },
     "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 14,
+     "weather": "晴時々曇",
+     "tmax": 15,
      "tmin": 8,
-     "pop": 50,
-     "precip": 3
+     "pop": 40,
+     "precip": 0
     },
     "2026-12-19": {
      "weather": "晴のち曇",
      "tmax": 14,
-     "tmin": 6,
+     "tmin": 5,
      "pop": 40,
      "precip": 0
     },
     "2026-12-20": {
      "weather": "雨時々曇",
      "tmax": 11,
-     "tmin": 6,
+     "tmin": 8,
      "pop": 90,
-     "precip": 25
+     "precip": 28
     },
     "2026-12-21": {
      "weather": "曇のち晴",
      "tmax": 13,
-     "tmin": 7,
+     "tmin": 6,
      "pop": 40,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "曇時々晴",
+     "weather": "曇のち晴",
      "tmax": 12,
      "tmin": 4,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
+     "weather": "晴",
+     "tmax": 13,
      "tmin": 3,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
      "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 4,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "晴のち曇",
      "tmax": 12,
      "tmin": 3,
      "pop": 40,
@@ -417,25 +417,18 @@
   "5": {
    "city": "甲賀市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 16,
-     "tmin": 11,
-     "pop": 40,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
      "tmax": 15,
-     "tmin": 7,
+     "tmin": 6,
      "pop": 20,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇時々晴",
-     "tmax": 14,
+     "weather": "曇一時雨",
+     "tmax": 13,
      "tmin": 4,
-     "pop": 40,
+     "pop": 70,
      "precip": 0
     },
     "2026-12-14": {
@@ -443,49 +436,49 @@
      "tmax": 12,
      "tmin": 8,
      "pop": 90,
-     "precip": 11
+     "precip": 12
     },
     "2026-12-15": {
-     "weather": "晴",
-     "tmax": 10,
-     "tmin": 4,
+     "weather": "曇のち晴",
+     "tmax": 11,
+     "tmin": 5,
      "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "曇時々晴",
-     "tmax": 11,
-     "tmin": 2,
+     "weather": "曇のち晴",
+     "tmax": 12,
+     "tmin": 4,
      "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 12,
+     "weather": "曇のち雨",
+     "tmax": 11,
      "tmin": 6,
-     "pop": 70,
-     "precip": 6
+     "pop": 80,
+     "precip": 10
     },
     "2026-12-18": {
-     "weather": "曇一時雨",
+     "weather": "晴時々曇",
      "tmax": 14,
-     "tmin": 8,
-     "pop": 50,
-     "precip": 3
-    },
-    "2026-12-19": {
-     "weather": "曇",
-     "tmax": 12,
-     "tmin": 6,
+     "tmin": 7,
      "pop": 40,
      "precip": 0
     },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 13,
+     "tmin": 3,
+     "pop": 70,
+     "precip": 1
+    },
     "2026-12-20": {
      "weather": "雨時々曇",
-     "tmax": 11,
-     "tmin": 6,
+     "tmax": 10,
+     "tmin": 7,
      "pop": 90,
-     "precip": 27
+     "precip": 46
     },
     "2026-12-21": {
      "weather": "曇のち晴",
@@ -496,23 +489,30 @@
     },
     "2026-12-22": {
      "weather": "曇のち晴",
-     "tmax": 12,
-     "tmin": 2,
+     "tmax": 11,
+     "tmin": 3,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 11,
-     "tmin": 1,
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 0,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
+     "weather": "晴時々曇",
+     "tmax": 11,
+     "tmin": 2,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
      "weather": "曇時々晴",
      "tmax": 11,
      "tmin": 0,
-     "pop": 30,
+     "pop": 40,
      "precip": null
     }
    }
@@ -520,25 +520,18 @@
   "6": {
    "city": "甲賀市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 16,
-     "tmin": 11,
-     "pop": 40,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
      "tmax": 15,
-     "tmin": 7,
+     "tmin": 6,
      "pop": 20,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇時々晴",
-     "tmax": 14,
+     "weather": "曇一時雨",
+     "tmax": 13,
      "tmin": 4,
-     "pop": 40,
+     "pop": 70,
      "precip": 0
     },
     "2026-12-14": {
@@ -546,49 +539,49 @@
      "tmax": 12,
      "tmin": 8,
      "pop": 90,
-     "precip": 11
+     "precip": 12
     },
     "2026-12-15": {
-     "weather": "晴",
-     "tmax": 10,
-     "tmin": 4,
+     "weather": "曇のち晴",
+     "tmax": 11,
+     "tmin": 5,
      "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "曇時々晴",
-     "tmax": 11,
-     "tmin": 2,
+     "weather": "曇のち晴",
+     "tmax": 12,
+     "tmin": 4,
      "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 12,
+     "weather": "曇のち雨",
+     "tmax": 11,
      "tmin": 6,
-     "pop": 70,
-     "precip": 6
+     "pop": 80,
+     "precip": 10
     },
     "2026-12-18": {
-     "weather": "曇一時雨",
+     "weather": "晴時々曇",
      "tmax": 14,
-     "tmin": 8,
-     "pop": 50,
-     "precip": 3
-    },
-    "2026-12-19": {
-     "weather": "曇",
-     "tmax": 12,
-     "tmin": 6,
+     "tmin": 7,
      "pop": 40,
      "precip": 0
     },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 13,
+     "tmin": 3,
+     "pop": 70,
+     "precip": 1
+    },
     "2026-12-20": {
      "weather": "雨時々曇",
-     "tmax": 11,
-     "tmin": 6,
+     "tmax": 10,
+     "tmin": 7,
      "pop": 90,
-     "precip": 27
+     "precip": 46
     },
     "2026-12-21": {
      "weather": "曇のち晴",
@@ -599,23 +592,30 @@
     },
     "2026-12-22": {
      "weather": "曇のち晴",
-     "tmax": 12,
-     "tmin": 2,
+     "tmax": 11,
+     "tmin": 3,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 11,
-     "tmin": 1,
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 0,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
+     "weather": "晴時々曇",
+     "tmax": 11,
+     "tmin": 2,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
      "weather": "曇時々晴",
      "tmax": 11,
      "tmin": 0,
-     "pop": 30,
+     "pop": 40,
      "precip": null
     }
    }
@@ -623,102 +623,102 @@
   "7": {
    "city": "大津市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 17,
-     "tmin": 12,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
-     "tmax": 15,
+     "tmax": 16,
      "tmin": 8,
      "pop": 20,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇時々晴",
+     "weather": "曇のち雨",
      "tmax": 13,
      "tmin": 7,
-     "pop": 40,
-     "precip": 0
+     "pop": 70,
+     "precip": 1
     },
     "2026-12-14": {
      "weather": "雨のち曇",
      "tmax": 13,
-     "tmin": 9,
+     "tmin": 10,
      "pop": 90,
-     "precip": 13
+     "precip": 15
     },
     "2026-12-15": {
      "weather": "曇のち晴",
-     "tmax": 10,
-     "tmin": 7,
-     "pop": 40,
+     "tmax": 11,
+     "tmin": 8,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "晴時々曇",
-     "tmax": 11,
-     "tmin": 4,
-     "pop": 40,
+     "weather": "曇のち晴",
+     "tmax": 12,
+     "tmin": 6,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 90,
-     "precip": 16
-    },
-    "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 14,
-     "tmin": 9,
-     "pop": 50,
-     "precip": 4
-    },
-    "2026-12-19": {
-     "weather": "曇",
+     "weather": "雨時々曇",
      "tmax": 12,
      "tmin": 7,
+     "pop": 90,
+     "precip": 23
+    },
+    "2026-12-18": {
+     "weather": "曇のち晴",
+     "tmax": 14,
+     "tmin": 8,
      "pop": 40,
      "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 13,
+     "tmin": 4,
+     "pop": 70,
+     "precip": 2
     },
     "2026-12-20": {
      "weather": "雨時々曇",
      "tmax": 11,
-     "tmin": 8,
+     "tmin": 9,
      "pop": 90,
-     "precip": 49
+     "precip": 46
     },
     "2026-12-21": {
-     "weather": "曇時々晴",
+     "weather": "晴時々曇",
      "tmax": 12,
      "tmin": 7,
      "pop": 40,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 4,
+     "weather": "曇時々晴",
+     "tmax": 11,
+     "tmin": 5,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
+     "weather": "晴時々曇",
      "tmax": 11,
-     "tmin": 4,
+     "tmin": 2,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
-     "weather": "曇のち晴",
+     "weather": "曇時々晴",
      "tmax": 11,
-     "tmin": 3,
-     "pop": 30,
+     "tmin": 4,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 11,
+     "tmin": 2,
+     "pop": 40,
      "precip": null
     }
    }
@@ -726,78 +726,71 @@
   "8": {
    "city": "城陽市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 18,
-     "tmin": 12,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
      "tmax": 16,
-     "tmin": 7,
-     "pop": 20,
+     "tmin": 8,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "晴のち曇",
-     "tmax": 14,
-     "tmin": 5,
-     "pop": 40,
+     "weather": "曇のち雨",
+     "tmax": 13,
+     "tmin": 6,
+     "pop": 70,
      "precip": 0
     },
     "2026-12-14": {
      "weather": "雨のち曇",
      "tmax": 14,
-     "tmin": 9,
+     "tmin": 10,
      "pop": 90,
-     "precip": 12
+     "precip": 14
     },
     "2026-12-15": {
-     "weather": "曇のち晴",
-     "tmax": 11,
+     "weather": "晴時々曇",
+     "tmax": 12,
      "tmin": 7,
-     "pop": 30,
+     "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "曇時々晴",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 40,
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 14,
+     "weather": "曇のち雨",
+     "tmax": 13,
      "tmin": 7,
      "pop": 80,
      "precip": 12
     },
     "2026-12-18": {
-     "weather": "曇一時雨",
+     "weather": "曇のち晴",
      "tmax": 15,
-     "tmin": 9,
-     "pop": 50,
-     "precip": 2
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 6,
+     "tmin": 8,
      "pop": 40,
      "precip": 0
     },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 4,
+     "pop": 70,
+     "precip": 2
+    },
     "2026-12-20": {
      "weather": "雨時々曇",
-     "tmax": 13,
-     "tmin": 7,
+     "tmax": 12,
+     "tmin": 9,
      "pop": 90,
-     "precip": 43
+     "precip": 46
     },
     "2026-12-21": {
-     "weather": "曇時々晴",
+     "weather": "晴時々曇",
      "tmax": 13,
      "tmin": 7,
      "pop": 40,
@@ -806,18 +799,25 @@
     "2026-12-22": {
      "weather": "晴時々曇",
      "tmax": 12,
-     "tmin": 4,
+     "tmin": 5,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
-     "tmin": 3,
+     "weather": "晴時々曇",
+     "tmax": 13,
+     "tmin": 2,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
+     "weather": "曇のち晴",
+     "tmax": 12,
+     "tmin": 4,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
      "weather": "曇時々晴",
      "tmax": 12,
      "tmin": 3,
@@ -829,102 +829,102 @@
   "9": {
    "city": "高槻市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 18,
-     "tmin": 12,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
-     "tmax": 17,
+     "tmax": 16,
      "tmin": 8,
-     "pop": 20,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "晴のち曇",
+     "weather": "曇のち雨",
      "tmax": 14,
-     "tmin": 6,
-     "pop": 40,
-     "precip": 0
+     "tmin": 7,
+     "pop": 70,
+     "precip": 1
     },
     "2026-12-14": {
      "weather": "雨のち曇",
      "tmax": 14,
-     "tmin": 9,
+     "tmin": 10,
      "pop": 90,
-     "precip": 10
+     "precip": 13
     },
     "2026-12-15": {
-     "weather": "曇のち晴",
+     "weather": "晴時々曇",
      "tmax": 12,
-     "tmin": 7,
+     "tmin": 8,
      "pop": 30,
      "precip": 0
     },
     "2026-12-16": {
      "weather": "曇のち晴",
      "tmax": 13,
-     "tmin": 4,
-     "pop": 40,
+     "tmin": 5,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 14,
+     "weather": "雨時々曇",
+     "tmax": 13,
      "tmin": 7,
      "pop": 90,
-     "precip": 14
+     "precip": 15
     },
     "2026-12-18": {
-     "weather": "曇一時雨",
-     "tmax": 15,
+     "weather": "曇のち晴",
+     "tmax": 16,
      "tmin": 9,
-     "pop": 50,
-     "precip": 2
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 14,
-     "tmin": 7,
      "pop": 40,
      "precip": 0
     },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 15,
+     "tmin": 5,
+     "pop": 70,
+     "precip": 2
+    },
     "2026-12-20": {
      "weather": "雨時々曇",
-     "tmax": 13,
+     "tmax": 12,
      "tmin": 8,
      "pop": 90,
-     "precip": 47
+     "precip": 44
     },
     "2026-12-21": {
-     "weather": "曇時々晴",
+     "weather": "晴時々曇",
      "tmax": 14,
-     "tmin": 8,
+     "tmin": 7,
      "pop": 40,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "晴時々曇",
+     "weather": "曇時々晴",
      "tmax": 13,
      "tmin": 5,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
-     "tmin": 4,
+     "weather": "晴時々曇",
+     "tmax": 14,
+     "tmin": 3,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
-     "weather": "晴時々曇",
+     "weather": "曇のち晴",
      "tmax": 13,
      "tmin": 4,
-     "pop": 30,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 4,
+     "pop": 40,
      "precip": null
     }
    }
@@ -932,102 +932,102 @@
   "10": {
    "city": "川西市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 18,
-     "tmin": 11,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
      "weather": "晴時々曇",
-     "tmax": 17,
-     "tmin": 7,
+     "tmax": 16,
+     "tmin": 8,
      "pop": 20,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇時々晴",
+     "weather": "曇のち雨",
      "tmax": 14,
      "tmin": 7,
-     "pop": 40,
-     "precip": 0
+     "pop": 70,
+     "precip": 1
     },
     "2026-12-14": {
      "weather": "雨のち曇",
      "tmax": 14,
      "tmin": 10,
      "pop": 90,
-     "precip": 9
+     "precip": 13
     },
     "2026-12-15": {
      "weather": "曇のち晴",
-     "tmax": 11,
+     "tmax": 12,
      "tmin": 7,
      "pop": 30,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 4,
-     "pop": 40,
+     "weather": "曇時々晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 30,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 14,
-     "tmin": 7,
-     "pop": 90,
-     "precip": 15
-    },
-    "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 15,
-     "tmin": 9,
-     "pop": 50,
-     "precip": 2
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
      "weather": "雨時々曇",
      "tmax": 13,
      "tmin": 8,
      "pop": 90,
-     "precip": 33
+     "precip": 14
     },
-    "2026-12-21": {
-     "weather": "晴時々曇",
-     "tmax": 14,
-     "tmin": 7,
+    "2026-12-18": {
+     "weather": "曇のち晴",
+     "tmax": 15,
+     "tmin": 8,
      "pop": 40,
      "precip": 0
     },
-    "2026-12-22": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 20,
-     "precip": null
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 4,
+     "pop": 70,
+     "precip": 2
     },
-    "2026-12-23": {
+    "2026-12-20": {
+     "weather": "雨時々曇",
+     "tmax": 12,
+     "tmin": 9,
+     "pop": 90,
+     "precip": 39
+    },
+    "2026-12-21": {
+     "weather": "晴時々曇",
+     "tmax": 13,
+     "tmin": 7,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-22": {
      "weather": "晴のち曇",
      "tmax": 12,
-     "tmin": 3,
+     "tmin": 5,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-23": {
+     "weather": "晴時々曇",
+     "tmax": 13,
+     "tmin": 1,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 2,
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 3,
      "pop": 30,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 3,
+     "pop": 40,
      "precip": null
     }
    }
@@ -1035,102 +1035,102 @@
   "11": {
    "city": "神戸市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇時々晴",
-     "tmax": 18,
-     "tmin": 13,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
-     "weather": "晴時々曇",
+     "weather": "晴",
      "tmax": 17,
-     "tmin": 9,
-     "pop": 20,
+     "tmin": 11,
+     "pop": 10,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇一時雨",
+     "weather": "曇のち雨",
      "tmax": 15,
      "tmin": 9,
      "pop": 70,
-     "precip": 0
+     "precip": 1
     },
     "2026-12-14": {
      "weather": "雨のち曇",
-     "tmax": 14,
+     "tmax": 15,
      "tmin": 11,
      "pop": 90,
-     "precip": 9
+     "precip": 11
     },
     "2026-12-15": {
      "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 7,
+     "tmax": 13,
+     "tmin": 8,
      "pop": 30,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "曇のち晴",
+     "weather": "曇時々晴",
      "tmax": 13,
-     "tmin": 6,
+     "tmin": 7,
      "pop": 40,
      "precip": 0
     },
     "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 15,
+     "weather": "曇時々雨",
+     "tmax": 14,
      "tmin": 9,
-     "pop": 80,
+     "pop": 90,
      "precip": 11
     },
     "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 16,
+     "weather": "晴",
+     "tmax": 15,
      "tmin": 10,
-     "pop": 50,
-     "precip": 2
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 14,
-     "tmin": 8,
      "pop": 40,
      "precip": 0
     },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 7,
+     "pop": 70,
+     "precip": 1
+    },
     "2026-12-20": {
-     "weather": "雨時々曇",
+     "weather": "雨のち晴",
      "tmax": 13,
-     "tmin": 9,
+     "tmin": 10,
      "pop": 90,
-     "precip": 20
+     "precip": 31
     },
     "2026-12-21": {
-     "weather": "晴時々曇",
+     "weather": "晴のち曇",
      "tmax": 14,
      "tmin": 9,
-     "pop": 40,
+     "pop": 20,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "曇のち晴",
+     "weather": "晴のち曇",
      "tmax": 13,
-     "tmin": 6,
+     "tmin": 7,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
+     "weather": "晴時々曇",
+     "tmax": 13,
      "tmin": 5,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
-     "weather": "晴のち曇",
+     "weather": "晴時々曇",
+     "tmax": 13,
+     "tmin": 6,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
      "tmax": 12,
-     "tmin": 5,
-     "pop": 30,
+     "tmin": 6,
+     "pop": 40,
      "precip": null
     }
    }
@@ -1138,251 +1138,38 @@
   "12": {
    "city": "三木市",
    "days": {
-    "2026-12-11": {
-     "weather": "曇",
-     "tmax": 17,
-     "tmin": 10,
-     "pop": 20,
-     "precip": 0
-    },
     "2026-12-12": {
-     "weather": "晴時々曇",
+     "weather": "晴",
      "tmax": 16,
-     "tmin": 6,
-     "pop": 20,
+     "tmin": 8,
+     "pop": 10,
      "precip": 0
     },
     "2026-12-13": {
-     "weather": "曇一時雨",
-     "tmax": 14,
+     "weather": "曇のち雨",
+     "tmax": 13,
      "tmin": 7,
      "pop": 70,
-     "precip": 0
+     "precip": 2
     },
     "2026-12-14": {
      "weather": "雨のち曇",
      "tmax": 13,
      "tmin": 9,
      "pop": 90,
-     "precip": 8
-    },
-    "2026-12-15": {
-     "weather": "晴時々曇",
-     "tmax": 10,
-     "tmin": 6,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-16": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 80,
-     "precip": 10
-    },
-    "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 14,
-     "tmin": 8,
-     "pop": 60,
-     "precip": 3
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 6,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
-     "weather": "雨時々曇",
-     "tmax": 12,
-     "tmin": 8,
-     "pop": 80,
-     "precip": 18
-    },
-    "2026-12-21": {
-     "weather": "晴のち曇",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-22": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 11,
-     "tmin": 3,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-24": {
-     "weather": "曇時々晴",
-     "tmax": 11,
-     "tmin": 3,
-     "pop": 30,
-     "precip": null
-    }
-   }
-  },
-  "13": {
-   "city": "加古川市",
-   "days": {
-    "2026-12-11": {
-     "weather": "曇時々晴",
-     "tmax": 18,
-     "tmin": 11,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-12": {
-     "weather": "晴時々曇",
-     "tmax": 17,
-     "tmin": 7,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-13": {
-     "weather": "曇一時雨",
-     "tmax": 14,
-     "tmin": 6,
-     "pop": 70,
-     "precip": 0
-    },
-    "2026-12-14": {
-     "weather": "雨のち曇",
-     "tmax": 14,
-     "tmin": 9,
-     "pop": 80,
-     "precip": 7
-    },
-    "2026-12-15": {
-     "weather": "晴時々曇",
-     "tmax": 11,
-     "tmin": 6,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-16": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 4,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-17": {
-     "weather": "雨のち曇",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 70,
-     "precip": 6
-    },
-    "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 15,
-     "tmin": 9,
-     "pop": 60,
-     "precip": 3
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
-     "weather": "雨時々曇",
-     "tmax": 13,
-     "tmin": 8,
-     "pop": 80,
      "precip": 13
     },
-    "2026-12-21": {
-     "weather": "晴時々曇",
-     "tmax": 14,
-     "tmin": 8,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-22": {
-     "weather": "晴時々曇",
-     "tmax": 12,
-     "tmin": 4,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-23": {
-     "weather": "晴のち曇",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 20,
-     "precip": null
-    },
-    "2026-12-24": {
-     "weather": "晴のち曇",
-     "tmax": 12,
-     "tmin": 3,
-     "pop": 30,
-     "precip": null
-    }
-   }
-  },
-  "14": {
-   "city": "姫路市",
-   "days": {
-    "2026-12-11": {
-     "weather": "晴のち曇",
-     "tmax": 18,
-     "tmin": 10,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-12": {
-     "weather": "晴時々曇",
-     "tmax": 17,
-     "tmin": 7,
-     "pop": 20,
-     "precip": 0
-    },
-    "2026-12-13": {
-     "weather": "曇一時雨",
-     "tmax": 14,
-     "tmin": 6,
-     "pop": 70,
-     "precip": 0
-    },
-    "2026-12-14": {
-     "weather": "雨のち曇",
-     "tmax": 14,
-     "tmin": 9,
-     "pop": 80,
-     "precip": 6
-    },
     "2026-12-15": {
      "weather": "晴時々曇",
      "tmax": 11,
      "tmin": 7,
-     "pop": 30,
+     "pop": 20,
      "precip": 0
     },
     "2026-12-16": {
-     "weather": "晴時々曇",
-     "tmax": 13,
-     "tmin": 4,
+     "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 5,
      "pop": 40,
      "precip": 0
     },
@@ -1390,56 +1177,269 @@
      "weather": "曇時々雨",
      "tmax": 13,
      "tmin": 7,
-     "pop": 70,
-     "precip": 3
+     "pop": 80,
+     "precip": 9
     },
     "2026-12-18": {
-     "weather": "晴一時雨",
-     "tmax": 16,
-     "tmin": 9,
-     "pop": 60,
-     "precip": 5
-    },
-    "2026-12-19": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 7,
-     "pop": 40,
-     "precip": 0
-    },
-    "2026-12-20": {
-     "weather": "雨時々曇",
-     "tmax": 12,
-     "tmin": 8,
-     "pop": 80,
-     "precip": 12
-    },
-    "2026-12-21": {
      "weather": "晴時々曇",
      "tmax": 14,
      "tmin": 7,
-     "pop": 40,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 5,
+     "pop": 70,
+     "precip": 2
+    },
+    "2026-12-20": {
+     "weather": "雨のち晴",
+     "tmax": 11,
+     "tmin": 8,
+     "pop": 90,
+     "precip": 27
+    },
+    "2026-12-21": {
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 7,
+     "pop": 20,
      "precip": 0
     },
     "2026-12-22": {
-     "weather": "曇時々晴",
-     "tmax": 13,
-     "tmin": 4,
+     "weather": "晴のち曇",
+     "tmax": 11,
+     "tmin": 5,
      "pop": 20,
-     "precip": null
+     "precip": 0
     },
     "2026-12-23": {
-     "weather": "晴のち曇",
+     "weather": "曇のち晴",
      "tmax": 12,
-     "tmin": 3,
+     "tmin": 2,
      "pop": 20,
      "precip": null
     },
     "2026-12-24": {
      "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 3,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 11,
+     "tmin": 3,
+     "pop": 40,
+     "precip": null
+    }
+   }
+  },
+  "13": {
+   "city": "加古川市",
+   "days": {
+    "2026-12-12": {
+     "weather": "晴",
+     "tmax": 17,
+     "tmin": 8,
+     "pop": 10,
+     "precip": 0
+    },
+    "2026-12-13": {
+     "weather": "曇のち雨",
+     "tmax": 13,
+     "tmin": 7,
+     "pop": 70,
+     "precip": 2
+    },
+    "2026-12-14": {
+     "weather": "雨のち曇",
+     "tmax": 14,
+     "tmin": 9,
+     "pop": 80,
+     "precip": 11
+    },
+    "2026-12-15": {
+     "weather": "晴時々曇",
+     "tmax": 12,
+     "tmin": 7,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-16": {
+     "weather": "曇時々晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-17": {
+     "weather": "曇一時雨",
+     "tmax": 13,
+     "tmin": 7,
+     "pop": 80,
+     "precip": 6
+    },
+    "2026-12-18": {
+     "weather": "晴時々曇",
+     "tmax": 15,
+     "tmin": 8,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 5,
+     "pop": 70,
+     "precip": 2
+    },
+    "2026-12-20": {
+     "weather": "雨のち晴",
+     "tmax": 12,
+     "tmin": 8,
+     "pop": 80,
+     "precip": 22
+    },
+    "2026-12-21": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 7,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-22": {
+     "weather": "晴のち曇",
+     "tmax": 12,
+     "tmin": 5,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-23": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 2,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-24": {
+     "weather": "曇のち晴",
      "tmax": 13,
      "tmin": 3,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 3,
+     "pop": 40,
+     "precip": null
+    }
+   }
+  },
+  "14": {
+   "city": "姫路市",
+   "days": {
+    "2026-12-12": {
+     "weather": "晴",
+     "tmax": 17,
+     "tmin": 8,
+     "pop": 10,
+     "precip": 0
+    },
+    "2026-12-13": {
+     "weather": "曇のち雨",
+     "tmax": 14,
+     "tmin": 7,
+     "pop": 80,
+     "precip": 2
+    },
+    "2026-12-14": {
+     "weather": "雨のち曇",
+     "tmax": 14,
+     "tmin": 9,
+     "pop": 90,
+     "precip": 9
+    },
+    "2026-12-15": {
+     "weather": "晴時々曇",
+     "tmax": 13,
+     "tmin": 7,
      "pop": 30,
+     "precip": 0
+    },
+    "2026-12-16": {
+     "weather": "曇時々晴",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 40,
+     "precip": 0
+    },
+    "2026-12-17": {
+     "weather": "曇時々雨",
+     "tmax": 13,
+     "tmin": 7,
+     "pop": 90,
+     "precip": 7
+    },
+    "2026-12-18": {
+     "weather": "晴時々曇",
+     "tmax": 15,
+     "tmin": 8,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-19": {
+     "weather": "晴のち雨",
+     "tmax": 14,
+     "tmin": 5,
+     "pop": 80,
+     "precip": 3
+    },
+    "2026-12-20": {
+     "weather": "雨のち曇",
+     "tmax": 11,
+     "tmin": 8,
+     "pop": 90,
+     "precip": 23
+    },
+    "2026-12-21": {
+     "weather": "曇のち晴",
+     "tmax": 14,
+     "tmin": 7,
+     "pop": 30,
+     "precip": 0
+    },
+    "2026-12-22": {
+     "weather": "晴のち曇",
+     "tmax": 13,
+     "tmin": 5,
+     "pop": 20,
+     "precip": 0
+    },
+    "2026-12-23": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 2,
+     "pop": 20,
+     "precip": null
+    },
+    "2026-12-24": {
+     "weather": "曇のち晴",
+     "tmax": 13,
+     "tmin": 2,
+     "pop": 40,
+     "precip": null
+    },
+    "2026-12-25": {
+     "weather": "曇時々晴",
+     "tmax": 12,
+     "tmin": 3,
+     "pop": 40,
      "precip": null
     }
    }
