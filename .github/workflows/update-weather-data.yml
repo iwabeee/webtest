@@ -2,10 +2,10 @@ name: 新名神ルート天気データ更新
 
 on:
   schedule:
-    # 05:55 JST = 20:55 UTC / 予備 06:55 JST = 21:55 UTC / 予備 08:00 JST = 23:00 UTC
-    - cron: '55 20 * * *'
-    - cron: '55 21 * * *'
-    - cron: '0 23 * * *'
+    - cron: '37 19 * * *'
+    - cron: '37 20 * * *'
+    - cron: '37 21 * * *'
+    - cron: '37 22 * * *'
   workflow_dispatch:
 
 permissions:
